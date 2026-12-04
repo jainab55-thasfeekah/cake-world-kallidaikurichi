@@ -4,215 +4,310 @@ import { db } from "./firebase-config.js";
 import {
   collection,
   getDocs,
-  query,
-  where
+  addDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-const CakeWorld = {
-  cart: [],
+const productsContainer = document.getElementById("products-container");
+const cartItemsContainer = document.getElementById("cart-items");
+const cartTotalElement = document.getElementById("cart-total");
+const checkoutForm = document.getElementById("checkout-form");
+const checkoutMessage = document.getElementById("checkout-message");
 
-  async loadProducts() {
-    const container = document.getElementById("products-container");
-    if (!container) return;
+let products = [];
+let cart = JSON.parse(sessionStorage.getItem("cakeWorldCart") || "[]");
 
-    container.textContent = "Loading products...";
+const money = amount =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  }).format(amount);
 
-    try {
-      const productsQuery = query(
-        collection(db, "products"),
-        where("available", "==", true)
-      );
+function saveCart() {
+  sessionStorage.setItem("cakeWorldCart", JSON.stringify(cart));
+}
 
-      const snapshot = await getDocs(productsQuery);
-      container.replaceChildren();
+function showMessage(message, isError = false) {
+  if (!checkoutMessage) return;
 
-      if (snapshot.empty) {
-        container.textContent = "Our products will be available soon!";
-        return;
+  checkoutMessage.textContent = message;
+  checkoutMessage.style.color = isError ? "#b42318" : "#176b42";
+}
+
+async function loadProducts() {
+  if (!productsContainer) return;
+
+  productsContainer.innerHTML = "<p>Loading our products...</p>";
+
+  try {
+    const snapshot = await getDocs(collection(db, "products"));
+
+    products = snapshot.docs
+      .map(document => ({
+        id: document.id,
+        ...document.data()
+      }))
+      .filter(product => product.available === true);
+
+    renderProducts();
+  } catch (error) {
+    console.error("Product loading error:", error);
+    productsContainer.innerHTML =
+      "<p>Products could not be loaded. Please try again later.</p>";
+  }
+}
+
+function renderProducts() {
+  if (!productsContainer) return;
+
+  if (products.length === 0) {
+    productsContainer.innerHTML =
+      "<p>Our products will be available here soon.</p>";
+    return;
+  }
+
+  productsContainer.innerHTML = products.map(product => `
+    <article class="product-card">
+      ${
+        product.imageUrl
+          ? `<img src="${escapeAttribute(product.imageUrl)}"
+                  alt="${escapeAttribute(product.name || "Cake World product")}"
+                  class="product-image">`
+          : ""
       }
+      <div class="product-details">
+        <h3>${escapeHTML(product.name || "Product")}</h3>
+        <p>${escapeHTML(product.description || "")}</p>
+        <p class="product-price">${money(Number(product.price) || 0)}</p>
+        <button type="button" data-add="${escapeAttribute(product.id)}">
+          Add to Cart
+        </button>
+      </div>
+    </article>
+  `).join("");
 
-      snapshot.forEach((doc) => {
-        const product = doc.data();
+  productsContainer.querySelectorAll("[data-add]").forEach(button => {
+    button.addEventListener("click", () => {
+      addToCart(button.dataset.add);
+    });
+  });
+}
 
-        const card = document.createElement("article");
-        card.className = "product-card";
+function addToCart(productId) {
+  const product = products.find(item => item.id === productId);
 
-        const name = document.createElement("h3");
-        name.textContent = product.name || "Product";
+  if (!product) return;
 
-        const description = document.createElement("p");
-        description.textContent = product.description || "";
+  const existing = cart.find(item => item.id === productId);
 
-        const price = document.createElement("p");
-        price.textContent = `₹${Number(product.price || 0).toFixed(2)}`;
-
-        const button = document.createElement("button");
-        button.textContent = "Add to Cart";
-        button.type = "button";
-
-        button.addEventListener("click", () => {
-          this.addToCart({
-            id: doc.id,
-            name: product.name || "Product",
-            price: Number(product.price || 0)
-          });
-        });
-
-        card.append(name, description, price, button);
-        container.appendChild(card);
-      });
-
-    } catch (error) {
-      console.error("Product loading error:", error);
-      container.textContent =
-        "Unable to load products. Please try again later.";
-    }
-  },
-
-  addToCart(product) {
-    const existing = this.cart.find(item => item.id === product.id);
-
-    if (existing) {
-      existing.quantity++;
-    } else {
-      this.cart.push({ ...product, quantity: 1 });
-    }
-
-    this.saveCart();
-    this.renderCart();
-  },
-
-  changeQuantity(productId, change) {
-    const item = this.cart.find(product => product.id === productId);
-    if (!item) return;
-
-    item.quantity += change;
-
-    if (item.quantity <= 0) {
-      this.removeFromCart(productId);
-      return;
-    }
-
-    this.saveCart();
-    this.renderCart();
-  },
-
-  removeFromCart(productId) {
-    this.cart = this.cart.filter(item => item.id !== productId);
-    this.saveCart();
-    this.renderCart();
-  },
-
-  saveCart() {
-    sessionStorage.setItem(
-      "cakeWorldCart",
-      JSON.stringify(this.cart)
-    );
-  },
-
-  loadCart() {
-    try {
-      this.cart = JSON.parse(
-        sessionStorage.getItem("cakeWorldCart") || "[]"
-      );
-
-      if (!Array.isArray(this.cart)) this.cart = [];
-    } catch {
-      this.cart = [];
-    }
-
-    this.renderCart();
-  },
-
-  getTotal() {
-    return this.cart.reduce(
-      (total, item) => total + item.price * item.quantity,
-      0
-    );
-  },
-
-  renderCart() {
-    const container = document.getElementById("cart-items");
-    const totalElement = document.getElementById("cart-total");
-    const countElement = document.getElementById("cart-count");
-
-    const count = this.cart.reduce(
-      (total, item) => total + item.quantity,
-      0
-    );
-
-    if (countElement) countElement.textContent = count;
-
-    if (totalElement) {
-      totalElement.textContent = this.getTotal().toFixed(2);
-    }
-
-    if (!container) return;
-
-    container.replaceChildren();
-
-    if (this.cart.length === 0) {
-      container.textContent = "Your cart is currently empty.";
-      return;
-    }
-
-    this.cart.forEach(item => {
-      const row = document.createElement("div");
-      row.className = "product-card";
-
-      const name = document.createElement("h3");
-      name.textContent = item.name;
-
-      const quantity = document.createElement("p");
-      quantity.textContent =
-        `Quantity: ${item.quantity} | ₹${(item.price * item.quantity).toFixed(2)}`;
-
-      const decrease = document.createElement("button");
-      decrease.textContent = "−";
-      decrease.type = "button";
-      decrease.addEventListener("click", () => {
-        this.changeQuantity(item.id, -1);
-      });
-
-      const increase = document.createElement("button");
-      increase.textContent = "+";
-      increase.type = "button";
-      increase.addEventListener("click", () => {
-        this.changeQuantity(item.id, 1);
-      });
-
-      const remove = document.createElement("button");
-      remove.textContent = "Remove";
-      remove.type = "button";
-      remove.addEventListener("click", () => {
-        this.removeFromCart(item.id);
-      });
-
-      row.append(name, quantity, decrease, increase, remove);
-      container.appendChild(row);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name || "Product",
+      price: Number(product.price) || 0,
+      quantity: 1
     });
   }
+
+  saveCart();
+  renderCart();
+}
+
+function changeQuantity(productId, change) {
+  const item = cart.find(product => product.id === productId);
+
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(product => product.id !== productId);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  if (!cartItemsContainer || !cartTotalElement) return;
+
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+    cartTotalElement.textContent = money(0);
+    return;
+  }
+
+  cartItemsContainer.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div>
+        <strong>${escapeHTML(item.name)}</strong>
+        <p>${money(item.price)} each</p>
+      </div>
+
+      <div class="cart-controls">
+        <button type="button"
+          data-minus="${escapeAttribute(item.id)}">−</button>
+
+        <span>${item.quantity}</span>
+
+        <button type="button"
+          data-plus="${escapeAttribute(item.id)}">+</button>
+
+        <button type="button"
+          data-remove="${escapeAttribute(item.id)}">Remove</button>
+      </div>
+
+      <strong>${money(item.price * item.quantity)}</strong>
+    </div>
+  `).join("");
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  cartTotalElement.textContent = money(total);
+
+  cartItemsContainer.querySelectorAll("[data-minus]").forEach(button => {
+    button.addEventListener("click", () =>
+      changeQuantity(button.dataset.minus, -1)
+    );
+  });
+
+  cartItemsContainer.querySelectorAll("[data-plus]").forEach(button => {
+    button.addEventListener("click", () =>
+      changeQuantity(button.dataset.plus, 1)
+    );
+  });
+
+  cartItemsContainer.querySelectorAll("[data-remove]").forEach(button => {
+    button.addEventListener("click", () =>
+      removeFromCart(button.dataset.remove)
+    );
+  });
+}
+
+async function submitOrder(event) {
+  event.preventDefault();
+
+  if (cart.length === 0) {
+    showMessage("Please add products to your cart first.", true);
+    return;
+  }
+
+  if (!checkoutForm) return;
+
+  const submitButton = checkoutForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  const formData = new FormData(checkoutForm);
+
+  const customerName = String(formData.get("customer-name") || "").trim();
+  const phone = String(formData.get("customer-phone") || "").trim();
+  const address = String(formData.get("customer-address") || "").trim();
+  const pincode = String(formData.get("customer-pincode") || "").trim();
+  const paymentMethod = String(formData.get("payment-method") || "");
+
+  if (!customerName || !phone || !address || !pincode || !paymentMethod) {
+    showMessage("Please complete all checkout fields.", true);
+    return;
+  }
+
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    showMessage("Enter a valid 10-digit Indian mobile number.", true);
+    return;
+  }
+
+  if (!/^\d{6}$/.test(pincode)) {
+    showMessage("Enter a valid 6-digit pincode.", true);
+    return;
+  }
+
+  const orderItems = cart.map(item => ({
+    productId: item.id,
+    name: item.name,
+    quantity: item.quantity,
+    displayedPrice: item.price
+  }));
+
+  const displayedTotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  try {
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+    }
+
+    const order = await addDoc(collection(db, "orders"), {
+      customerName,
+      phone,
+      address,
+      pincode,
+      paymentMethod,
+      items: orderItems,
+      total: displayedTotal,
+      status: "Pending",
+      createdAt: serverTimestamp()
+    });
+
+    cart = [];
+    saveCart();
+    renderCart();
+    checkoutForm.reset();
+
+    showMessage(
+      `Your order request has been received! Order ID: ${order.id}. Cake World will confirm your order after checking availability and prices.`
+    );
+  } catch (error) {
+    console.error("Order submission error:", error);
+    showMessage(
+      "We could not submit your order. Please check your connection and try again.",
+      true
+    );
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = "Place Order";
+    }
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function escapeAttribute(value) {
+  return escapeHTML(value);
+}
+
+if (checkoutForm) {
+  checkoutForm.addEventListener("submit", submitOrder);
+}
+
+loadProducts();
+renderCart();
+
+window.CakeWorld = {
+  addToCart,
+  changeQuantity,
+  removeFromCart
 };
-
-document.addEventListener("DOMContentLoaded", () => {
-  CakeWorld.loadCart();
-  CakeWorld.loadProducts();
-
-  const checkoutButton = document.getElementById("checkout-button");
-
-  if (checkoutButton) {
-    checkoutButton.addEventListener("click", () => {
-      const message = document.getElementById("cart-message");
-
-      if (CakeWorld.cart.length === 0) {
-        message.textContent = "Please add products before checkout.";
-        return;
-      }
-
-      message.textContent =
-        "Your cart is ready! Secure checkout will be enabled after order validation is configured.";
-    });
-  }
-});
-
-window.CakeWorld = CakeWorld;
