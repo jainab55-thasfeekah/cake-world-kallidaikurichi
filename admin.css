@@ -290,3 +290,160 @@ td {
     grid-template-columns: 1fr;
   }
 }
+
+/* =================================
+   CAKE WORLD ADMIN LOGIN PAGE
+================================= */
+
+body.login-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #263750 0%, transparent 50%),
+    #101b32;
+  color: #faf6ed;
+}
+
+.login-back {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  color: #d5ad62;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 45px 38px;
+  background: #19283a;
+  border: 1px solid rgba(213,173,98,.4);
+  border-radius: 18px;
+  box-shadow: 0 25px 70px rgba(0,0,0,.4);
+}
+
+.login-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d5ad62;
+  color: #101b32;
+  font-size: 30px;
+}
+
+.login-eyebrow {
+  text-align: center;
+  color: #d5ad62;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.login-card h1 {
+  margin-top: 13px;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 36px;
+  color: #faf6ed;
+}
+
+.login-subtitle {
+  margin: 12px 0 32px;
+  color: #b8c0ca;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.login-card label {
+  display: block;
+  margin: 18px 0 9px;
+  color: #eee5d6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #43536a;
+  border-radius: 8px;
+  outline: none;
+  background: #101c2b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.login-card input:focus {
+  border-color: #d5ad62;
+  box-shadow: 0 0 0 3px rgba(213,173,98,.12);
+}
+
+.login-card input::placeholder {
+  color: #8290a1;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e4c27f, #c49a50);
+  color: #172438;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  filter: brightness(1.08);
+}
+
+.login-message {
+  min-height: 20px;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #f0bd86;
+}
+
+.login-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #354457;
+  color: #a9b2bf;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+  .login-back {
+    top: 18px;
+    left: 18px;
+  }
+
+  .login-card {
+    padding: 35px 24px;
+  }
+
+  .login-card h1 {
+    font-size: 30px;
+  }
+}
