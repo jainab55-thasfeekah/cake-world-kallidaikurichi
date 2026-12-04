@@ -600,3 +600,16 @@ footer p {
     flex-wrap: wrap;
   }
 }
+.admin-login-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #d4af67;
+    font-size: 13px;
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.admin-login-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
