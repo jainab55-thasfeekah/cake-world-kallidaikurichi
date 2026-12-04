@@ -4,7 +4,7 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase
 import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "DqxXLvI8xUbSvJ06V6rLtbj90xK2",
+  apiKey: "AIzaSyA1EotMOcgkxlcWsdcSrrhM8siLKEG0ZI",
   authDomain: "cake-world-2a27b.firebaseapp.com",
   projectId: "cake-world-2a27b",
   storageBucket: "cake-world-2a27b.firebasestorage.app",
