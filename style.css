@@ -613,3 +613,11 @@ footer p {
     opacity: 1;
     text-decoration: underline;
 }
+.main-nav .admin-nav-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin-left: 5px;
+}
