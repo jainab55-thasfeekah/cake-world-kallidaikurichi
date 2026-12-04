@@ -4,12 +4,12 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase
 import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA1EotMOcgkxlcWsdcSrrhM8siLKEG0ZI",
+  apiKey: "AIzaSyA1EotMOcgkxlcWsdcjSrrhM8siLKEG0ZI",
   authDomain: "cake-world-2a27b.firebaseapp.com",
   projectId: "cake-world-2a27b",
   storageBucket: "cake-world-2a27b.firebasestorage.app",
   messagingSenderId: "587144041035",
-  appId: "1:587144041035:web:c7cbf4eb5a87e4e2d933ce"
+  appId: "1:587144041035:web:1e1084739179c800d933ce"
 };
 
 const app = initializeApp(firebaseConfig);
