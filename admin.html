@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake World | Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <a href="index.html" class="brand">CAKE <span>WORLD</span></a>
+    <p class="admin-label">ADMIN PANEL</p>
+
+    <nav>
+      <a class="active" href="#dashboard">▦ Dashboard</a>
+      <a href="#products">▣ Products</a>
+      <a href="#orders">▤ Orders</a>
+      <a href="#inventory">▧ Inventory</a>
+      <a href="#payments">₹ Payments</a>
+      <a href="#customers">♙ Customers</a>
+      <a href="#settings">⚙ Settings</a>
+    </nav>
+
+    <a class="logout" href="index.html">← Back to Website</a>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="welcome">WELCOME BACK</p>
+        <h1>Shop Dashboard</h1>
+      </div>
+      <div class="admin-profile">
+        <div class="avatar">CW</div>
+        <div>
+          <strong>Shop Admin</strong>
+          <p>Administrator</p>
+        </div>
+      </div>
+    </header>
+
+    <section id="dashboard">
+      <h2>Overview</h2>
+      <p class="subtitle">Your bakery business at a glance.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p>Total Sales</p>
+          <h2>₹0</h2>
+          <small>Awaiting Firebase connection</small>
+        </div>
+        <div class="stat-card">
+          <p>Total Orders</p>
+          <h2>0</h2>
+          <small>All orders</small>
+        </div>
+        <div class="stat-card">
+          <p>Products</p>
+          <h2>0</h2>
+          <small>Product catalogue</small>
+        </div>
+        <div class="stat-card">
+          <p>Pending Orders</p>
+          <h2>0</h2>
+          <small>Needs attention</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="orders">
+      <div class="section-heading">
+        <div>
+          <h2>Recent Orders</h2>
+          <p class="subtitle">Customer orders will appear here.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="5">No orders yet. Connect Firebase to load orders.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="products">
+      <h2>Product Management</h2>
+      <p class="subtitle">Manage cakes, juices, snacks and sweets.</p>
+      <div class="empty-card">
+        <h3>Product Catalogue</h3>
+        <p>Product management will be enabled after Firebase integration.</p>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="inventory">
+      <h2>Inventory</h2>
+      <div class="empty-card">
+        <h3>Stock Management</h3>
+        <p>Monitor product availability and stock levels here.</p>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="payments">
+      <h2>Payments</h2>
+      <div class="empty-card">
+        <h3>Payment Records</h3>
+        <p>Payment records and verification will appear here.</p>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="customers">
+      <h2>Customers</h2>
+      <div class="empty-card">
+        <h3>Customer Records</h3>
+        <p>Customer information will be available to authorized admins.</p>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="settings">
+      <h2>Settings</h2>
+      <div class="empty-card">
+        <h3>Shop Settings</h3>
+        <p>Configure your shop details after Firebase integration.</p>
+      </div>
+    </section>
+
+    <footer>© 2026 Cake World · Admin Dashboard</footer>
+
+  </main>
+</div>
+
+</body>
+</html>
