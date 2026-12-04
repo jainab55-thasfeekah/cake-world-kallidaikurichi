@@ -1,6 +1,4 @@
 
-
-<script type="module" src="admin.js"></script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +9,7 @@
 </head>
 <body>
 
-<div class="admin-layout">
+<div class="admin-layout" id="admin-dashboard" hidden>
 
   <aside class="sidebar">
     <a href="index.html" class="brand">CAKE <span>WORLD</span></a>
@@ -27,7 +25,7 @@
       <a href="#settings">⚙ Settings</a>
     </nav>
 
-    <a class="logout" href="index.html">← Back to Website</a>
+    <button class="logout" id="logout-button">← Logout</button>
   </aside>
 
   <main class="main-content">
@@ -53,35 +51,105 @@
       <div class="stats-grid">
         <div class="stat-card">
           <p>Total Sales</p>
-          <h2>₹0</h2>
-          <small>Awaiting Firebase connection</small>
+          <h2 id="total-sales">₹0</h2>
         </div>
         <div class="stat-card">
           <p>Total Orders</p>
-          <h2>0</h2>
-          <small>All orders</small>
+          <h2 id="total-orders">0</h2>
         </div>
         <div class="stat-card">
           <p>Products</p>
-          <h2>0</h2>
-          <small>Product catalogue</small>
+          <h2 id="total-products">0</h2>
         </div>
         <div class="stat-card">
           <p>Pending Orders</p>
-          <h2>0</h2>
-          <small>Needs attention</small>
+          <h2 id="pending-orders">0</h2>
         </div>
       </div>
     </section>
 
-    <section class="dashboard-section" id="orders">
-      <div class="section-heading">
-        <div>
-          <h2>Recent Orders</h2>
-          <p class="subtitle">Customer orders will appear here.</p>
-        </div>
+    <section class="dashboard-section" id="products">
+      <h2>Product Management</h2>
+      <p class="subtitle">Add and manage your cakes, juices, snacks and sweets.</p>
+
+      <div class="empty-card">
+        <h3 id="product-form-heading">Add New Product</h3>
+
+        <form id="product-form">
+          <input type="hidden" id="product-id">
+
+          <label for="product-name">Product Name</label>
+          <input id="product-name" type="text"
+            placeholder="Example: Chocolate Cake" required>
+
+          <label for="product-category">Category</label>
+          <select id="product-category" required>
+            <option value="">Select category</option>
+            <option value="Cakes">Cakes</option>
+            <option value="Juices">Juices</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Sweets">Sweets</option>
+          </select>
+
+          <label for="product-description">Description</label>
+          <textarea id="product-description"
+            placeholder="Enter product description"></textarea>
+
+          <label for="product-price">Price (₹)</label>
+          <input id="product-price" type="number"
+            min="0.01" step="0.01" required>
+
+          <label for="product-stock">Stock Quantity</label>
+          <input id="product-stock" type="number"
+            min="0" step="1" value="0" required>
+
+          <label for="product-image">Product Image URL (optional)</label>
+          <input id="product-image" type="url"
+            placeholder="https://example.com/image.jpg">
+
+          <label>
+            <input id="product-available" type="checkbox" checked>
+            Product Available
+          </label>
+
+          <button type="submit" id="save-product-button">
+            ADD PRODUCT
+          </button>
+
+          <button type="button" id="cancel-edit-button" hidden>
+            CANCEL EDIT
+          </button>
+
+          <p id="product-message" role="status" aria-live="polite"></p>
+        </form>
       </div>
 
+      <h3 style="margin:30px 0 15px;">Your Products</h3>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-table-body">
+            <tr>
+              <td colspan="6">Loading products...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="orders">
+      <h2>Recent Orders</h2>
+      <p class="subtitle">Customer orders will appear here.</p>
       <div class="table-container">
         <table>
           <thead>
@@ -93,53 +161,38 @@
               <th>Status</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td colspan="5">No orders yet. Connect Firebase to load orders.</td>
-            </tr>
+          <tbody id="orders-table-body">
+            <tr><td colspan="5">No orders yet.</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="dashboard-section" id="products">
-      <h2>Product Management</h2>
-      <p class="subtitle">Manage cakes, juices, snacks and sweets.</p>
-      <div class="empty-card">
-        <h3>Product Catalogue</h3>
-        <p>Product management will be enabled after Firebase integration.</p>
       </div>
     </section>
 
     <section class="dashboard-section" id="inventory">
       <h2>Inventory</h2>
       <div class="empty-card">
-        <h3>Stock Management</h3>
-        <p>Monitor product availability and stock levels here.</p>
+        Stock quantities will be managed through Product Management.
       </div>
     </section>
 
     <section class="dashboard-section" id="payments">
       <h2>Payments</h2>
       <div class="empty-card">
-        <h3>Payment Records</h3>
-        <p>Payment records and verification will appear here.</p>
+        Payment tracking will be configured separately.
       </div>
     </section>
 
     <section class="dashboard-section" id="customers">
       <h2>Customers</h2>
       <div class="empty-card">
-        <h3>Customer Records</h3>
-        <p>Customer information will be available to authorized admins.</p>
+        Customer records will appear here when available.
       </div>
     </section>
 
     <section class="dashboard-section" id="settings">
       <h2>Settings</h2>
       <div class="empty-card">
-        <h3>Shop Settings</h3>
-        <p>Configure your shop details after Firebase integration.</p>
+        Cake World shop settings.
       </div>
     </section>
 
@@ -148,5 +201,6 @@
   </main>
 </div>
 
+<script type="module" src="admin.js"></script>
 </body>
 </html>
