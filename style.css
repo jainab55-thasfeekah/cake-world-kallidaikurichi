@@ -4,9 +4,9 @@
   --navy-dark: #0a142b;
   --gold: #f5bd36;
   --cream: #faf7f0;
-  --white: #fff;
+  --white: #ffffff;
   --text: #293247;
-  --muted: #777;
+  --muted: #777777;
   --border: #e9e2d5;
 }
 
@@ -28,14 +28,14 @@ body {
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 /* HEADER */
 
 .main-header {
-  min-height: 88px;
+  min-height: 85px;
   padding: 12px 7%;
   display: flex;
   align-items: center;
@@ -53,8 +53,8 @@ a {
 }
 
 .brand-icon {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
   border: 2px solid var(--gold);
@@ -81,7 +81,7 @@ a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 27px;
+  gap: 25px;
 }
 
 .main-nav a {
@@ -95,21 +95,18 @@ a {
 }
 
 .main-nav .nav-order {
-  padding: 13px 22px;
+  padding: 12px 20px;
   border-radius: 7px;
   background: var(--gold);
   color: var(--navy);
 }
 
-.nav-order span {
-  margin-left: 8px;
-}
-
-/* HERO */
+/* SHORT HERO BACKGROUND */
 
 .hero {
   position: relative;
-  min-height: 510px;
+  height: 370px;
+  min-height: 370px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -122,6 +119,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .hero-overlay {
@@ -129,18 +127,18 @@ a {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(8, 18, 39, 0.93) 0%,
-    rgba(8, 18, 39, 0.76) 50%,
-    rgba(8, 18, 39, 0.25) 100%
+    rgba(8, 18, 39, 0.91) 0%,
+    rgba(8, 18, 39, 0.72) 55%,
+    rgba(8, 18, 39, 0.38) 100%
   );
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  width: 650px;
+  width: 750px;
   max-width: 90%;
-  padding: 65px 0 65px 9%;
+  padding-left: 9%;
   color: white;
 }
 
@@ -154,22 +152,22 @@ a {
 
 .hero-content h1 {
   max-width: 650px;
-  margin: 17px 0;
+  margin: 12px 0;
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(42px, 5vw, 66px);
-  line-height: 1.13;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.15;
 }
 
 .hero-content p {
   max-width: 540px;
-  margin-bottom: 27px;
-  color: #e9e9ed;
-  font-size: 16px;
+  margin-bottom: 20px;
+  color: #eeeeee;
+  font-size: 15px;
 }
 
 .hero-button {
   display: inline-block;
-  padding: 15px 25px;
+  padding: 13px 23px;
   border-radius: 7px;
   background: var(--gold);
   color: var(--navy);
@@ -183,26 +181,20 @@ a {
   transform: translateY(-2px);
 }
 
-.hero-button span {
-  margin-left: 10px;
-}
-
 /* FEATURE CARDS */
 
 .features {
-  position: relative;
-  z-index: 2;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
   max-width: 1150px;
-  margin: -1px auto 0;
-  padding: 45px 25px;
+  margin: 0 auto;
+  padding: 38px 25px;
 }
 
 .feature-card {
-  min-height: 170px;
-  padding: 25px 20px;
+  min-height: 160px;
+  padding: 24px 20px;
   border: 1px solid var(--border);
   border-radius: 13px;
   background: white;
@@ -211,8 +203,8 @@ a {
 }
 
 .feature-icon {
-  margin-bottom: 10px;
-  font-size: 30px;
+  margin-bottom: 8px;
+  font-size: 29px;
 }
 
 .feature-card h3 {
@@ -230,11 +222,11 @@ a {
 /* SECTIONS */
 
 .section {
-  padding: 65px 7%;
+  padding: 60px 7%;
 }
 
 .section-heading {
-  margin-bottom: 35px;
+  margin-bottom: 32px;
   text-align: center;
 }
 
@@ -244,7 +236,7 @@ a {
   margin: 9px 0;
   color: var(--navy);
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 36px;
+  font-size: 35px;
 }
 
 .section-heading p {
@@ -260,7 +252,7 @@ a {
 }
 
 .category-card {
-  padding: 28px 15px;
+  padding: 27px 15px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: white;
@@ -274,7 +266,7 @@ a {
 }
 
 .category-card span {
-  font-size: 35px;
+  font-size: 34px;
 }
 
 .category-card h3 {
@@ -482,14 +474,10 @@ a {
   object-fit: cover;
 }
 
-.shop-content .hero-button {
-  margin-top: 12px;
-}
-
 /* CONTACT */
 
 .contact-section {
-  padding: 65px 20px;
+  padding: 60px 20px;
   background: var(--navy);
   color: white;
   text-align: center;
@@ -537,16 +525,16 @@ footer p {
   .main-nav {
     justify-content: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 14px;
   }
 
   .hero {
-    min-height: 460px;
+    height: 350px;
+    min-height: 350px;
   }
 
   .features {
     grid-template-columns: 1fr;
-    margin: 0;
   }
 
   .categories-grid {
@@ -559,20 +547,21 @@ footer p {
 }
 
 @media (max-width: 550px) {
-  .main-nav {
-    gap: 12px;
-  }
-
   .main-nav a {
     font-size: 12px;
   }
 
+  .hero {
+    height: 370px;
+    min-height: 370px;
+  }
+
   .hero-content {
-    padding: 55px 7%;
+    padding: 20px 7%;
   }
 
   .hero-content h1 {
-    font-size: 42px;
+    font-size: 37px;
   }
 
   .section {
