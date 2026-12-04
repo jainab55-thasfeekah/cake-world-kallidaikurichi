@@ -4,252 +4,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAKE WORLD | Kallidaikurichi</title>
+  <meta name="description" content="Cake World - Cakes, juices, snacks and sweets in Kallidaikurichi.">
 
-  <title>Cake World | Kallidaikurichi</title>
-
-  <meta name="description" content="Welcome to Cake World, your favourite bakery in Kallidaikurichi. Explore cakes, juices, snacks and sweets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <a href="#" class="logo">CAKE WORLD</a>
+  <!-- NAVIGATION -->
+  <header class="main-header">
+    <a href="#home" class="brand">
+      <span class="brand-icon">✦</span>
+      <span>
+        <strong>CAKE WORLD</strong>
+        <small>KALLIDAIKURICHI</small>
+      </span>
+    </a>
 
-    <nav>
+    <nav class="main-nav">
       <a href="#home">Home</a>
-      <a href="#categories">Categories</a>
       <a href="#products">Products</a>
-      <a href="#cart">Cart</a>
       <a href="#shop">Our Shop</a>
       <a href="#contact">Contact</a>
+      <a href="#products" class="nav-order">Order Now <span>→</span></a>
     </nav>
   </header>
 
   <!-- HERO -->
-  <section class="hero" id="home">
+  <main>
+    <section class="hero" id="home">
 
-    <div>
-      <p>WELCOME TO CAKE WORLD</p>
-
-      <h1>Every Celebration Deserves Something Sweet</h1>
-
-      <p>
-        Discover delicious cakes, refreshing juices,
-        tasty snacks and delightful sweets at Cake World.
-      </p>
-
-      <p>KALLIDAIKURICHI</p>
-
-      <a href="#products" class="hero-button">
-        Explore Our Products
-      </a>
-    </div>
-
-    <div>
       <img
+        class="hero-background"
         src="images/storefront.jpg"
-        alt="Cake World shop"
+        alt="Cake World storefront"
       >
-    </div>
 
-  </section>
+      <div class="hero-overlay"></div>
 
-  <!-- CATEGORIES -->
-  <section class="section" id="categories">
+      <div class="hero-content">
+        <span class="hero-label">WELCOME TO CAKE WORLD</span>
 
-    <h2>Explore Our Categories</h2>
-
-    <p class="section-description">
-      Something delicious for every craving.
-    </p>
-
-    <div class="categories-grid">
-
-      <a href="#products" class="category-card">
-        <h3>Cakes</h3>
-        <p>Celebrate every moment.</p>
-      </a>
-
-      <a href="#products" class="category-card">
-        <h3>Juices</h3>
-        <p>Refresh your day.</p>
-      </a>
-
-      <a href="#products" class="category-card">
-        <h3>Snacks</h3>
-        <p>Enjoy every bite.</p>
-      </a>
-
-      <a href="#products" class="category-card">
-        <h3>Sweets</h3>
-        <p>A little sweetness.</p>
-      </a>
-
-    </div>
-
-  </section>
-
-  <!-- PRODUCTS -->
-  <section class="section" id="products">
-
-    <h2>Our Products</h2>
-
-    <p class="section-description">
-      Explore our available products and add your favourites to the cart.
-    </p>
-
-    <div id="products-container">
-      <p>Loading our products...</p>
-    </div>
-
-  </section>
-
-  <!-- CART AND CHECKOUT -->
-  <section class="section" id="cart">
-
-    <h2>Your Shopping Cart</h2>
-
-    <div id="cart-items">
-      <p>Your cart is empty.</p>
-    </div>
-
-    <h3>
-      Total:
-      <span id="cart-total">₹0.00</span>
-    </h3>
-
-    <div class="checkout-area">
-
-      <h2>Checkout</h2>
-
-      <p class="section-description">
-        Enter your details to submit your order request.
-      </p>
-
-      <form id="checkout-form">
-
-        <label for="customer-name">Customer Name</label>
-
-        <input
-          type="text"
-          id="customer-name"
-          name="customer-name"
-          placeholder="Enter your full name"
-          autocomplete="name"
-          required
-        >
-
-        <label for="customer-phone">Mobile Number</label>
-
-        <input
-          type="tel"
-          id="customer-phone"
-          name="customer-phone"
-          placeholder="10-digit mobile number"
-          pattern="[6-9][0-9]{9}"
-          maxlength="10"
-          autocomplete="tel"
-          required
-        >
-
-        <label for="customer-address">Delivery Address</label>
-
-        <textarea
-          id="customer-address"
-          name="customer-address"
-          placeholder="Enter your complete delivery address"
-          autocomplete="street-address"
-          required
-        ></textarea>
-
-        <label for="customer-pincode">Pincode</label>
-
-        <input
-          type="text"
-          id="customer-pincode"
-          name="customer-pincode"
-          placeholder="6-digit pincode"
-          pattern="[0-9]{6}"
-          maxlength="6"
-          inputmode="numeric"
-          required
-        >
-
-        <label for="payment-method">Payment Method</label>
-
-        <select
-          id="payment-method"
-          name="payment-method"
-          required
-        >
-          <option value="">Choose payment method</option>
-          <option value="Cash on Delivery">Cash on Delivery</option>
-          <option value="UPI">UPI</option>
-        </select>
-
-        <button type="submit">
-          Place Order
-        </button>
-
-        <p id="checkout-message" aria-live="polite"></p>
-
-      </form>
-
-    </div>
-
-  </section>
-
-  <!-- OUR SHOP -->
-  <section class="section" id="shop">
-
-    <h2>Visit Our Shop</h2>
-
-    <div class="shop-content">
-
-      <div>
-        <h3>CAKE WORLD</h3>
+        <h1>Every Bite Is A Little Celebration.</h1>
 
         <p>
-          Your favourite destination for cakes,
-          juices, snacks and sweets in Kallidaikurichi.
+          Delicious cakes, refreshing juices, tasty snacks
+          and delightful sweets. Discover happiness in
+          every bite at Cake World.
         </p>
 
-        <p>
-          Visit us and enjoy something delicious!
-        </p>
-
-        <p><strong>Location:</strong> Kallidaikurichi</p>
+        <a href="#products" class="hero-button">
+          EXPLORE OUR MENU <span>→</span>
+        </a>
       </div>
 
-      <div>
-        <img
-          src="images/storefront.jpg"
-          alt="Our Cake World bakery storefront"
-        >
+    </section>
+
+    <!-- FEATURE CARDS -->
+    <section class="features">
+
+      <article class="feature-card">
+        <div class="feature-icon">🍰</div>
+        <h3>Fresh &amp; Delicious</h3>
+        <p>Discover delicious treats for every occasion.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🥤</div>
+        <h3>Refreshing Drinks</h3>
+        <p>Enjoy refreshing juices and drinks.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🛒</div>
+        <h3>Easy Online Ordering</h3>
+        <p>Choose your favourites and submit your order online.</p>
+      </article>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <span class="eyebrow">DISCOVER OUR COLLECTION</span>
+        <h2>Something For Everyone</h2>
+        <p>Find your favourite treats at Cake World.</p>
       </div>
 
-    </div>
+      <div class="categories-grid">
+        <a href="#products" class="category-card">
+          <span>🎂</span>
+          <h3>Cakes</h3>
+          <p>Make every celebration special.</p>
+        </a>
 
-  </section>
+        <a href="#products" class="category-card">
+          <span>🥤</span>
+          <h3>Juices</h3>
+          <p>Refresh yourself with every sip.</p>
+        </a>
 
-  <!-- CONTACT -->
-  <section class="section contact-section" id="contact">
+        <a href="#products" class="category-card">
+          <span>🥪</span>
+          <h3>Snacks</h3>
+          <p>Delicious bites for every craving.</p>
+        </a>
 
-    <h2>Contact Cake World</h2>
+        <a href="#products" class="category-card">
+          <span>🍬</span>
+          <h3>Sweets</h3>
+          <p>A little sweetness goes a long way.</p>
+        </a>
+      </div>
+    </section>
 
-    <p>We look forward to serving you!</p>
+    <!-- PRODUCTS -->
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <span class="eyebrow">MADE FOR YOUR HAPPINESS</span>
+        <h2>Our Products</h2>
+        <p>Explore our available products and choose your favourites.</p>
+      </div>
 
-    <p>Kallidaikurichi, Tamil Nadu, India</p>
+      <div id="products-container">
+        <p>Loading our products...</p>
+      </div>
+    </section>
 
-  </section>
+    <!-- CART -->
+    <section class="section cart-section" id="cart">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h2>Your Shopping Cart</h2>
+      </div>
+
+      <div id="cart-items">
+        <p>Your cart is empty.</p>
+      </div>
+
+      <h3 class="cart-total">
+        Total: <span id="cart-total">₹0.00</span>
+      </h3>
+
+      <div class="checkout-area">
+        <div class="section-heading">
+          <span class="eyebrow">ALMOST THERE</span>
+          <h2>Checkout</h2>
+          <p>Enter your details to submit your order request.</p>
+        </div>
+
+        <form id="checkout-form">
+
+          <label for="customer-name">Customer Name</label>
+          <input
+            type="text"
+            id="customer-name"
+            name="customer-name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
+
+          <label for="customer-phone">Mobile Number</label>
+          <input
+            type="tel"
+            id="customer-phone"
+            name="customer-phone"
+            placeholder="10-digit mobile number"
+            pattern="[6-9][0-9]{9}"
+            maxlength="10"
+            autocomplete="tel"
+            required
+          >
+
+          <label for="customer-address">Delivery Address</label>
+          <textarea
+            id="customer-address"
+            name="customer-address"
+            placeholder="Enter your complete delivery address"
+            autocomplete="street-address"
+            required
+          ></textarea>
+
+          <label for="customer-pincode">Pincode</label>
+          <input
+            type="text"
+            id="customer-pincode"
+            name="customer-pincode"
+            placeholder="6-digit pincode"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            inputmode="numeric"
+            required
+          >
+
+          <label for="payment-method">Payment Method</label>
+          <select id="payment-method" name="payment-method" required>
+            <option value="">Choose payment method</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+          </select>
+
+          <button type="submit" class="submit-order">
+            PLACE ORDER →
+          </button>
+
+          <p id="checkout-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section shop-section" id="shop">
+      <div class="shop-content">
+        <div>
+          <span class="eyebrow">COME VISIT US</span>
+          <h2>Visit Cake World</h2>
+          <p>
+            Your favourite destination for cakes, juices,
+            snacks and sweets in Kallidaikurichi.
+          </p>
+          <p><strong>Location:</strong> Kallidaikurichi, Tamil Nadu</p>
+          <a href="#contact" class="hero-button">CONTACT US →</a>
+        </div>
+
+        <img src="images/storefront.jpg" alt="Cake World shop">
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <span class="eyebrow">WE WOULD LOVE TO SEE YOU</span>
+      <h2>Make Every Moment Sweeter</h2>
+      <p>Visit Cake World, Kallidaikurichi.</p>
+    </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer>
+    <div class="footer-brand">CAKE WORLD</div>
+    <p>Kallidaikurichi, Tamil Nadu, India</p>
     <p>© 2026 Cake World. All Rights Reserved.</p>
-    <p>Made with love for every sweet moment.</p>
   </footer>
 
   <script type="module" src="app.js"></script>
